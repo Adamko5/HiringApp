@@ -1,0 +1,11 @@
+.git
+.gradle
+.kotlin
+build
+**/build
+**/.gradle
+**/.kotlin
+**/node_modules
+**/.svelte-kit
+**/.vite
+**/coverage

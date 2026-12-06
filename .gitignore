@@ -1,0 +1,45 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Java / Kotlin / Gradle
+.gradle/
+.kotlin/
+build/
+out/
+*.class
+*.jar
+*.war
+*.nar
+*.ear
+!**/gradle/wrapper/gradle-wrapper.jar
+hs_err_pid*
+replay_pid*
+
+# Openapi
+.openapi/
+
+# Node / pnpm / frontend
+node_modules/
+.pnpm-store/
+.svelte-kit/
+dist/
+coverage/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Archives
+*.zip
+*.tar.gz
+*.rar
+
+# Local Docker env files
+infra/docker/.env

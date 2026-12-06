@@ -1,0 +1,4 @@
+interface:
+  display_name: "Backend"
+  short_description: "HiringApp backend conventions"
+  default_prompt: "Use $backend when changing HiringApp backend services or backend architecture conventions."

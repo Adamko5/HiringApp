@@ -1,0 +1,4 @@
+interface:
+  display_name: "DevOps"
+  short_description: "HiringApp setup and infra conventions"
+  default_prompt: "Use $devops when changing HiringApp setup, infrastructure, configuration, or generated-client workflows."

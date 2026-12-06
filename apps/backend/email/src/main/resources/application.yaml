@@ -1,0 +1,71 @@
+server:
+  port: ${SERVER_PORT:8087}
+
+app:
+  db:
+    schema: email
+  auth:
+    internal-token-secret: ${INTERNAL_TOKEN_SECRET:change-me-in-production-use-a-long-random-string}
+  services:
+    notification:
+      base-url: ${NOTIFICATION_SERVICE_URL:http://localhost:8086}
+  email:
+    resend-api-key: ${EMAIL_RESEND_API_KEY:}
+    from-address: ${EMAIL_FROM_ADDRESS:onboarding@resend.dev}
+    from-name: ${EMAIL_FROM_NAME:HiringApp}
+    provider: ${EMAIL_PROVIDER:resend}
+    public-base-url: ${EMAIL_PUBLIC_BASE_URL:http://localhost:8087}
+  cleanup:
+    enabled: ${EMAIL_CLEANUP_ENABLED:true}
+    cron: ${EMAIL_CLEANUP_CRON:0 0 4 * * ?}
+    retention-days: ${EMAIL_RETENTION_DAYS:90}
+  worker:
+    interval-ms: 5000
+
+spring:
+  application:
+    name: email
+  datasource:
+    password: ${SPRING_DATASOURCE_PASSWORD:hiringapp}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/hiringapp}
+    username: ${SPRING_DATASOURCE_USERNAME:hiringapp}
+    hikari:
+      schema: ${app.db.schema}
+  flyway:
+    enabled: true
+    clean-disabled: true
+    connect-retries: 10
+    create-schemas: true
+    default-schema: ${app.db.schema}
+    locations: classpath:db/migration
+    schemas: ${app.db.schema}
+  jackson:
+    default-property-inclusion: non_null
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    cache: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: ${app.db.schema}
+        jdbc:
+          time_zone: UTC
+
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} level=%-5level service=${spring.application.name} requestId=%X{requestId:-} thread=%thread logger=%logger{36} msg=%msg%n%wEx"

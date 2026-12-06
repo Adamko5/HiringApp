@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend"
+  short_description: "HiringApp frontend conventions"
+  default_prompt: "Use $frontend when changing the HiringApp SvelteKit frontend or shared UI conventions."

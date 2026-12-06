@@ -1,0 +1,7 @@
+app:
+  email:
+    dev-redirect: ${EMAIL_DEV_REDIRECT:demo-recipient@example.com}
+
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/dev-seed

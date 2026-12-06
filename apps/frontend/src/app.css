@@ -1,0 +1,159 @@
+@import 'tailwindcss';
+
+:root {
+	color-scheme: light;
+
+	--app-font-sans:
+		'Avenir Next', 'Segoe UI Variable Text', 'Segoe UI', 'Helvetica Neue', sans-serif;
+
+	--app-color-brand-primary: #0f2747;
+	--app-color-brand-primary-soft: #1f4d86;
+	--app-color-brand-accent: #38bdf8;
+	--app-color-brand-accent-strong: #0ea5e9;
+
+	--app-color-canvas: #f6faff;
+	--app-color-canvas-strong: #edf5ff;
+	--app-color-surface: #ffffff;
+	--app-color-surface-muted: #f8fbff;
+
+	--app-color-border-soft: #d7e3f4;
+	--app-color-border-strong: #b7cbe5;
+
+	--app-color-text-strong: #102033;
+	--app-color-text-muted: #5d728c;
+	--app-color-text-inverse: #f8fbff;
+
+	--app-radius-sm: 0.875rem;
+	--app-radius-md: 1.25rem;
+	--app-radius-lg: 1.75rem;
+	--app-radius-pill: 999px;
+
+	--app-layout-max-width: 80%;
+	--app-layout-narrow-width: 48rem;
+	--app-layout-stage-min-height: 52dvh;
+
+	--app-space-page-x: clamp(1rem, 2vw, 1.5rem);
+	--app-space-edge-y: clamp(0.75rem, 1.4vw, 1rem);
+	--app-space-page-y: clamp(1.5rem, 2vw, 2.5rem);
+	--app-space-section: clamp(1.5rem, 2.25vw, 2rem);
+	--app-space-stack: 1rem;
+
+	--app-shadow-soft: 0 18px 40px -24px rgba(15, 39, 71, 0.24);
+	--app-shadow-panel: 0 24px 60px -36px rgba(15, 39, 71, 0.28);
+	--app-shadow-focus: 0 0 0 4px rgba(56, 189, 248, 0.18);
+
+	--app-background-page:
+		radial-gradient(circle at top left, rgba(56, 189, 248, 0.14), transparent 28rem),
+		radial-gradient(circle at top right, rgba(15, 39, 71, 0.08), transparent 24rem),
+		linear-gradient(180deg, #f9fcff 0%, #f4f8ff 100%);
+}
+
+@theme inline {
+	--font-sans: var(--app-font-sans);
+
+	--color-brand-primary: var(--app-color-brand-primary);
+	--color-brand-primary-soft: var(--app-color-brand-primary-soft);
+	--color-brand-accent: var(--app-color-brand-accent);
+	--color-brand-accent-strong: var(--app-color-brand-accent-strong);
+
+	--color-app-canvas: var(--app-color-canvas);
+	--color-app-canvas-strong: var(--app-color-canvas-strong);
+	--color-app-surface: var(--app-color-surface);
+	--color-app-surface-muted: var(--app-color-surface-muted);
+
+	--color-app-border-soft: var(--app-color-border-soft);
+	--color-app-border-strong: var(--app-color-border-strong);
+
+	--color-app-text: var(--app-color-text-strong);
+	--color-app-text-muted: var(--app-color-text-muted);
+	--color-app-text-inverse: var(--app-color-text-inverse);
+
+	--radius-panel: var(--app-radius-md);
+	--radius-frame: var(--app-radius-lg);
+
+	--shadow-soft: var(--app-shadow-soft);
+	--shadow-panel: var(--app-shadow-panel);
+}
+
+@layer base {
+	html {
+		background: var(--app-background-page);
+	}
+
+	body {
+		margin: 0;
+		min-height: 100vh;
+		background: var(--app-background-page);
+		color: var(--app-color-text-strong);
+		font-family: var(--app-font-sans);
+		text-rendering: optimizeLegibility;
+	}
+
+	::selection {
+		background: rgba(56, 189, 248, 0.24);
+		color: var(--app-color-text-strong);
+	}
+
+	* {
+		border-color: var(--app-color-border-soft);
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	button,
+	input,
+	textarea,
+	select {
+		font: inherit;
+	}
+
+	input::placeholder,
+	textarea::placeholder {
+		color: var(--app-color-text-muted);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--app-color-brand-accent);
+		outline-offset: 2px;
+		box-shadow: var(--app-shadow-focus);
+	}
+}
+
+@layer components {
+	.app-layout-shell {
+		width: 100%;
+		min-height: 100dvh;
+		display: grid;
+		grid-template-rows: auto auto 1fr;
+	}
+
+	.app-layout-content {
+		width: min(100%, var(--app-layout-max-width));
+		margin-inline: auto;
+		padding-inline: var(--app-space-page-x);
+	}
+
+	.app-layout-main {
+		min-width: 0;
+		min-height: 0;
+		padding-top: var(--app-space-page-y);
+	}
+
+	.app-layout-stage {
+		min-height: var(--app-layout-stage-min-height);
+	}
+
+	.app-content-narrow {
+		width: min(100%, var(--app-layout-narrow-width));
+		margin-inline: auto;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}

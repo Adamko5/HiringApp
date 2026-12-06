@@ -1,0 +1,12 @@
+spring:
+  docker:
+    compose:
+      enabled: false
+  main:
+    lazy-initialization: true
+
+springdoc:
+  api-docs:
+    version: OPENAPI_3_1
+  paths-to-match: /api/**
+  writer-with-order-by-keys: true

@@ -1,0 +1,14 @@
+Hello,
+
+[(${inviterEmail})] has invited you to join [(${companyName})] on HiringApp.
+
+As a team member, you'll be able to manage job postings, review
+candidates, and collaborate with your team.
+
+Accept your invitation here:
+[(${acceptUrl})]
+
+This invitation will expire in [(${expiresInDays})] days. If you didn't
+expect this invitation, you can safely ignore it.
+
+HiringApp

@@ -1,0 +1,7 @@
+package com.hiringapp.candidate.persistence.repository.profile
+
+import com.hiringapp.candidate.persistence.model.profile.CandidatePreviousRoleSkillDbo
+import com.hiringapp.candidate.persistence.model.profile.CandidatePreviousRoleSkillId
+import org.springframework.data.jpa.repository.JpaRepository
+
+interface CandidatePreviousRoleSkillRepository : JpaRepository<CandidatePreviousRoleSkillDbo, CandidatePreviousRoleSkillId>

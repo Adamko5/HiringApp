@@ -1,0 +1,11 @@
+Hello [(${displayName})],
+
+Thanks for creating an account on HiringApp. Please verify your
+email address by clicking the link below:
+
+[(${verifyUrl})]
+
+This verification link will expire in [(${expiresInHours})] hours.
+If you didn't create this account, you can safely ignore it.
+
+HiringApp

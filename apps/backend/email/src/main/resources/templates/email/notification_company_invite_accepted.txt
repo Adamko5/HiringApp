@@ -1,0 +1,8 @@
+[(${notificationTitle})]
+
+[(${notificationBody})]
+
+---
+This is a notification email from HiringApp. You can manage your email notification preferences in the app settings.
+
+HiringApp — Find the right talent
